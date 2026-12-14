@@ -1368,7 +1368,7 @@
         $("nav-account").addEventListener("click", function (ev) { if (currentUser && auth) { ev.preventDefault(); auth.signOut(); } });
         function reflectAuth() {
           var signed = !!currentUser;
-          $("auth-fields").hidden = signed;
+          $("auth-fields").hidden = signed; var acct=document.getElementById("account"); if(acct) acct.style.display = signed ? "none" : "";
           $("auth-signedin").hidden = !signed;
           if (signed) $("auth-who").textContent = currentUser.email || "";
           $("nav-account").textContent = signed ? "Sign Out" : "Sign In"; $("nav-account").title = signed ? "Sign out" : "Sign in or create account";
