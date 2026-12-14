@@ -1006,7 +1006,7 @@
             esc(d.city) + (d.area ? " · " + esc(d.area) : "") + "</span></div></div>" +
             '<div class="donor-meta"><span>Last donated: <b>' + esc(d.last || "First-time donor") + "</b></span>" +
             '<span class="avail ' + (d.available ? "avail-yes" : "avail-no") + '"><i></i>' + (d.available ? "Available now" : "Resting") + "</span></div>" +
-            '<div class="donor-details"><span>Name: <b>' + esc(d.name) + '</b></span><span>Blood group: <b>' + esc(d.group) + '</b></span><span>City: <b>' + esc(d.city) + (d.area ? ' · ' + esc(d.area) : '') + '</b></span><span>Phone: <b>' + esc(d.phone || '') + '</b></span><span>Last donated: <b>' + esc(d.last || 'First-time donor') + '</b></span><span>Status: <b>' + (d.available ? 'Available now' : 'Resting') + '</b></span></div>' + '<div class="donor-actions">' + action + own + '<span class="tap-hint">Tap card for details</span></div></article>";
+            '<div class="donor-details"><span>Name: <b>' + esc(d.name) + '</b></span><span>Blood group: <b>' + esc(d.group) + '</b></span><span>City: <b>' + esc(d.city) + (d.area ? ' · ' + esc(d.area) : '') + '</b></span><span>Phone: <b>' + esc(d.phone || '') + '</b></span><span>Last donated: <b>' + esc(d.last || 'First-time donor') + '</b></span><span>Status: <b>' + (d.available ? 'Available now' : 'Resting') + '</b></span></div>' + '<div class="donor-actions">' + action + own + '<span class="tap-hint">Tap card for details</span></div></article>';
         }
 
         document.addEventListener("click", function(ev){ var card = ev.target.closest ? ev.target.closest(".donor-card") : null; if(!card) return; if(ev.target.closest("a,button")) return; card.classList.toggle("open"); });
