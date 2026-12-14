@@ -244,7 +244,7 @@
         content: ""; position: absolute; inset: 0 0 auto 0; height: 5px;
         background: linear-gradient(90deg, var(--red-bright), var(--red-deep));
       }
-      .donor-top { display: flex; align-items: center; gap: .9rem; margin-bottom: .8rem; padding-right: 3.9rem; } .donor-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:1rem} .donor-card{cursor:pointer} .donor-details{display:none;margin-top:.8rem;padding-top:.8rem;border-top:1px dashed var(--line);font-size:.92rem;color:var(--muted);gap:.35rem} .donor-card.open .donor-details{display:grid} .donor-details b{color:var(--ink)} .tap-hint{font-size:.75rem;color:var(--muted);font-weight:700}
+      .donor-top { display: flex; align-items: center; gap: .9rem; margin-bottom: .8rem; padding-right: 0; } .donor-name{white-space:normal;overflow-wrap:anywhere;font-size:1.05rem} .donor-card>.new-badge.inline,.donor-card>.mine-badge{display:inline-block;margin-bottom:.7rem} .donor-card{cursor:pointer} .donor-details{display:none;margin-top:.8rem;padding-top:.8rem;border-top:1px dashed var(--line);font-size:.92rem;color:var(--muted);gap:.35rem} .donor-card.open .donor-details{display:grid} .donor-details b{color:var(--ink)} .tap-hint{font-size:.75rem;color:var(--muted);font-weight:700}
       .group-badge {
         flex: none; width: 62px; height: 62px; border-radius: 50%;
         display: grid; place-items: center; color: #fff;
@@ -994,7 +994,7 @@
 
         function donorCard(d) {
           var mine = currentUser && d.owner === currentUser.uid;
-          var badge = mine ? '<span class="mine-badge">⭐ MINE</span>' : '<span class="new-badge">Donor</span>';
+          var badge = mine ? '<span class="mine-badge">⭐ MINE</span>' : '<span class="new-badge inline">Donor</span>';
           var own = mine ? '<button type="button" class="btn-own" data-toggle-donor="' + esc(d.id) + '">' + (d.available ? "Mark unavailable" : "Mark available") + '</button><button type="button" class="btn-delete" data-delete-donor="' + esc(d.id) + '">Delete my data</button>' : "";
           var action = d.tel
             ? '<a class="btn-call" href="tel:' + esc(d.tel) + '"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Call donor</a>'
