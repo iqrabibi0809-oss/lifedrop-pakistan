@@ -4,9 +4,28 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="LifeDrop Pakistan — find blood donors near you, post an urgent blood request, or register as a volunteer donor. Free for every donor and every patient, across Pakistan." />
+    <meta name="description" content="LifeDrop Pakistan — find volunteer blood donors near you by blood group and city (390 cities & towns), post an urgent blood request, or register as a donor. Free for every donor and every patient, across Pakistan." />
+    <meta name="keywords" content="blood donor Pakistan, find blood donor, blood donation Pakistan, O+ donor, O- donor, A+ donor, B+ donor, AB+ donor, blood donor Lahore, blood donor Karachi, blood donor Islamabad, urgent blood request, volunteer blood donors, LifeDrop Pakistan" />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="LifeDrop Pakistan" />
+    <link rel="canonical" href="https://iqrabibi0809-oss.github.io/lifedrop-pakistan/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="LifeDrop Pakistan" />
+    <meta property="og:title" content="LifeDrop Pakistan — Find a Blood Donor, Save a Life" />
+    <meta property="og:description" content="Search volunteer blood donors by group and city across 390 cities & towns in Pakistan, post an urgent blood request, or register as a donor. Always free." />
+    <meta property="og:url" content="https://iqrabibi0809-oss.github.io/lifedrop-pakistan/" />
+    <meta property="og:locale" content="en_PK" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="LifeDrop Pakistan — Find a Blood Donor, Save a Life" />
+    <meta name="twitter:description" content="Search volunteer blood donors by group and city across Pakistan, post an urgent blood request, or register as a donor. Always free." />
     <link rel="icon" href="data:," />
-    <title>LifeDrop Pakistan — Find a Donor, Save a Life</title>
+    <title>LifeDrop Pakistan — Find a Blood Donor Near You | Blood Donation Pakistan</title>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@graph":[
+      {"@type":"WebSite","name":"LifeDrop Pakistan","url":"https://iqrabibi0809-oss.github.io/lifedrop-pakistan/","description":"Find volunteer blood donors by blood group and city across Pakistan, post urgent blood requests, or register as a donor. Always free.","inLanguage":"en-PK"},
+      {"@type":"Organization","name":"LifeDrop Pakistan","url":"https://iqrabibi0809-oss.github.io/lifedrop-pakistan/","description":"Community blood-donor network connecting volunteer donors with patients and families across Pakistan.","areaServed":{"@type":"Country","name":"Pakistan"}}
+    ]}
+    </script>
     <style>
       /* Self-hosted Sora + Manrope (latin subsets) — no external requests. */
       
@@ -33,7 +52,20 @@
       .btn-delete{background:#fff;border:2px solid #c8102e;color:#c8102e;font-weight:800;border-radius:999px;padding:.55rem 1rem;cursor:pointer}
       .btn-delete.armed{background:#c8102e;color:#fff}
       .btn-own{background:#fff;border:2px solid #ddd;font-weight:700;border-radius:999px;padding:.55rem 1rem;cursor:pointer}
-</style>
+      /* ===== Share / ticker / live stats / info sections ===== */
+      .btn-wa-share{display:inline-flex;align-items:center;gap:.45rem;background:#25d366;color:#fff!important;font-weight:800;border-radius:999px;padding:.55rem 1rem;text-decoration:none;font-size:.9rem}
+      .btn-wa-share:hover{background:#1eb856}
+      .donor-actions,.req-actions{flex-wrap:wrap}
+      .ticker-scroll{overflow:hidden;flex:1;min-width:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+      #ticker-text{display:inline-block;white-space:nowrap;padding-left:100%;animation:tickerScroll 28s linear infinite;will-change:transform}
+      #ticker-text.no-scroll{padding-left:0;animation:none;white-space:normal}
+      .ticker:hover #ticker-text,.ticker.paused #ticker-text{animation-play-state:paused}
+      @keyframes tickerScroll{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+      @media (prefers-reduced-motion: reduce){#ticker-text{animation:none;padding-left:0;white-space:normal}}
+      .info-sec p,.info-sec li{color:var(--muted);line-height:1.65}
+      .info-sec h3{margin:1.4rem 0 .4rem}
+      .avail-again{background:#fff7d6;color:#7a5b00}
+    </style>
     <style>
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
       body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
@@ -478,11 +510,14 @@
             <a class="btn btn-white" href="#find">Find a Donor</a>
             <a class="btn btn-outline-w" href="#donate">Become a Donor</a>
             <a class="btn btn-outline-w" href="#request">Request Blood</a>
+            <a class="btn btn-wa-share" target="_blank" rel="noopener" href="https://wa.me/?text=Assalam-o-Alaikum!%20LifeDrop%20Pakistan%20connects%20volunteer%20blood%20donors%20with%20patients%20across%20Pakistan%20%E2%80%94%20free%20for%20everyone.%20Register%20as%20a%20donor%20or%20find%20one%20near%20you%3A%20https%3A%2F%2Fiqrabibi0809-oss.github.io%2Flifedrop-pakistan%2F">Share on WhatsApp</a>
           </div>
           <div class="hero-stats">
             <div class="hero-stat"><b data-count="8">8</b><span>Blood groups covered</span></div>
             <div class="hero-stat"><b data-count="390">390</b><span>Cities & towns across Pakistan</span></div>
             <div class="hero-stat"><b data-count="3">3</b><span>Lives helped per donation</span></div>
+            <div class="hero-stat"><b id="live-donors">0</b><span>Donors registered</span></div>
+            <div class="hero-stat"><b id="live-requests">0</b><span>Open blood requests</span></div>
           </div>
         </div>
       </div>
@@ -492,7 +527,7 @@
     <div class="ticker" aria-label="Latest urgent blood requests">
       <div class="wrap ticker-in">
         <span class="ticker-label">URGENT</span>
-        <span id="ticker-text">No urgent requests right now.</span>
+        <div class="ticker-scroll"><span id="ticker-text">No urgent requests right now — register as donor</span></div>
       </div>
     </div>
 
@@ -850,6 +885,43 @@
           </div>
         </div>
       </section>
+      <section id="about" class="info-sec">
+        <div class="wrap">
+          <h2>About LifeDrop Pakistan</h2>
+          <p>LifeDrop Pakistan is a free community platform that connects volunteer blood donors with patients and families across Pakistan. Anyone can search the donor directory by blood group and city — covering 390 cities and towns — post an urgent blood request, or register as a volunteer donor in under a minute.</p>
+          <p>Blood itself is always a gift, never a sale: donation through LifeDrop is completely free for donors and patients alike, and selling blood is illegal in Pakistan. LifeDrop only helps people find each other faster; every donation must still go through a hospital blood bank, which screens each unit before transfusion and makes the final decision.</p>
+          <h3>How it works</h3>
+          <ul>
+            <li><b>Find a donor:</b> search by blood group, city or area, then call the donor directly.</li>
+            <li><b>Become a donor:</b> create a free account, add your listing, and patients in your city can reach you when your group is needed.</li>
+            <li><b>Request blood:</b> post an urgent request and share it on WhatsApp so it reaches matching donors fast.</li>
+          </ul>
+          <p>In an emergency also contact your hospital's blood bank, the PSCA Virtual Blood Bank (dial 15, press 4, Punjab), Rescue 1122, or Edhi Ambulance 115.</p>
+        </div>
+      </section>
+
+      <section id="privacy" class="info-sec" style="padding-top:0;">
+        <div class="wrap">
+          <h2>Privacy Policy</h2>
+          <p><i>Last updated: December 2026.</i> This policy explains what information LifeDrop Pakistan collects, why, and the control you have over it.</p>
+          <h3>What we collect</h3>
+          <ul>
+            <li><b>Account:</b> your email address and password (handled securely by Firebase Authentication; we never see your password).</li>
+            <li><b>Donor listing:</b> name, blood group, city/area, mobile number, last donation date and availability — exactly what you enter.</li>
+            <li><b>Blood request:</b> patient name, blood group, units, hospital, city, reason, timing and contact details you enter.</li>
+          </ul>
+          <h3>How it is used</h3>
+          <p>Donor listings and blood requests are shown publicly on this website so patients and donors can contact each other directly — that is the purpose of the service. Your mobile number is visible on your listing for this reason. We do not sell personal data, and we do not use it for marketing.</p>
+          <h3>Your control</h3>
+          <p>Only you can edit or delete your own data: sign in with your account and use the Delete button on your listing or request — it is removed from the registry immediately. Nobody else can delete your data.</p>
+          <h3>Cookies and advertising</h3>
+          <p>This site may use cookies and similar technologies for basic functionality and, in the future, to show advertising (for example Google AdSense), which may use cookies to serve ads based on visits to this and other websites. You can control cookies in your browser settings and opt out of personalised advertising through Google's Ads Settings.</p>
+          <h3>Safety</h3>
+          <p>Never pay anyone for blood and never share bank details, PINs or one-time codes with anyone claiming to arrange a donation. Report misuse to your hospital administration and local authorities.</p>
+          <h3>Contact</h3>
+          <p>Questions about this policy or your data: contact the LifeDrop Pakistan team through the details provided by the site owner.</p>
+        </div>
+      </section>
     </main>
 
     <footer>
@@ -868,7 +940,9 @@
             <a href="#requests">Urgent Requests</a><br />
             <a href="#donate">Become a Donor</a><br />
             <a href="#request">Request Blood</a><br />
-            <a href="#compatibility">Compatibility Chart</a>
+            <a href="#compatibility">Compatibility Chart</a><br />
+            <a href="#about">About Us</a><br />
+            <a href="#privacy">Privacy Policy</a>
           </div>
           <div>
             <h3>Emergency help</h3>
@@ -891,6 +965,27 @@
       (function () {
         "use strict";
         var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var SITE_URL = "https://iqrabibi0809-oss.github.io/lifedrop-pakistan/";
+        function waShareLink(text) { return "https://wa.me/?text=" + encodeURIComponent(text); }
+        function donorEligible(d) {
+          if (d.lastDate) { var t = new Date(d.lastDate + "T00:00:00").getTime(); if (!isNaN(t)) return (Date.now() - t) >= 90 * 24 * 60 * 60 * 1000; }
+          var last = (d.last || "").toLowerCase();
+          if (!last || last.indexOf("first") !== -1) return true;
+          if (last.indexOf("this month") !== -1) return false;
+          var m = last.match(/(\d+)\s*month/); if (m) return parseInt(m[1], 10) >= 3;
+          if (last.indexOf("year") !== -1) return true;
+          return true;
+        }
+        function donorStatus(d) {
+          if (d.available) return { text: "Available now", cls: "avail-yes" };
+          if (donorEligible(d)) return { text: "Available again — eligible to donate", cls: "avail-again" };
+          return { text: "Resting", cls: "avail-no" };
+        }
+        function updateLiveStats() {
+          var de = document.getElementById("live-donors"), re = document.getElementById("live-requests");
+          if (de) de.textContent = donors.length;
+          if (re) re.textContent = requests.filter(function (r) { return !r.fulfilled; }).length;
+        }
 
         /* ============================================================
            LIFEDROP CONFIG — Luna: paste the Firebase web config here.
@@ -996,7 +1091,9 @@
         function donorCard(d) {
           var mine = currentUser && d.owner === currentUser.uid;
           var badge = mine ? '<span class="mine-badge">⭐ MINE</span>' : '<span class="new-badge inline">Donor</span>';
-          var own = mine ? '<button type="button" class="btn-own" data-toggle-donor="' + esc(d.id) + '">' + (d.available ? "Mark unavailable" : "Mark available") + '</button><button type="button" class="btn-delete" data-delete-donor="' + esc(d.id) + '">Delete my data</button>' : "";
+          var own = mine ? '<button type="button" class="btn-own" data-toggle-donor="' + esc(d.id) + '">' + (d.available ? "Mark unavailable" : "Mark available") + '</button><button type="button" class="btn-own" data-dl-card="' + esc(d.id) + '">Download my donor card</button><button type="button" class="btn-delete" data-delete-donor="' + esc(d.id) + '">Delete my data</button>' : "";
+          var st = donorStatus(d);
+          var share = '<a class="btn-wa-share" target="_blank" rel="noopener" href="' + waShareLink("Blood donor available on LifeDrop Pakistan: " + d.name + " (" + d.group + ") in " + d.city + (d.area ? ", " + d.area : "") + ". Find donors or register free: " + SITE_URL) + '">Share</a>';
           var action = d.tel
             ? '<a class="btn-call" href="tel:' + esc(d.tel) + '"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Call donor</a>'
             : '<span class="phone-mask">' + esc(d.phone) + "</span>";
@@ -1006,8 +1103,8 @@
             '<span class="donor-city"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.6" stroke="currentColor" stroke-width="2"/></svg>' +
             esc(d.city) + (d.area ? " · " + esc(d.area) : "") + "</span></div></div>" +
             '<div class="donor-meta"><span>Last donated: <b>' + esc(d.last || "First-time donor") + "</b></span>" +
-            '<span class="avail ' + (d.available ? "avail-yes" : "avail-no") + '"><i></i>' + (d.available ? "Available now" : "Resting") + "</span></div>" +
-            '<div class="donor-details"><span>Name: <b>' + esc(d.name) + '</b></span><span>Blood group: <b>' + esc(d.group) + '</b></span><span>City: <b>' + esc(d.city) + (d.area ? ' · ' + esc(d.area) : '') + '</b></span><span>Phone: <b>' + esc(d.phone || '') + '</b></span><span>Last donated: <b>' + esc(d.last || 'First-time donor') + '</b></span><span>Status: <b>' + (d.available ? 'Available now' : 'Resting') + '</b></span></div>' + '<div class="donor-actions">' + action + own + '<span class="tap-hint">Tap card for details</span></div></article>';
+            '<span class="avail ' + st.cls + '"><i></i>' + st.text + "</span></div>" +
+            '<div class="donor-details"><span>Name: <b>' + esc(d.name) + '</b></span><span>Blood group: <b>' + esc(d.group) + '</b></span><span>City: <b>' + esc(d.city) + (d.area ? ' · ' + esc(d.area) : '') + '</b></span><span>Phone: <b>' + esc(d.phone || '') + '</b></span><span>Last donated: <b>' + esc(d.last || 'First-time donor') + '</b></span><span>Status: <b>' + st.text + '</b></span><span>Eligibility: <b>' + (donorEligible(d) ? 'Eligible to donate (3+ months since last donation)' : 'Resting — eligible again 3 months after last donation') + '</b></span></div>' + '<div class="donor-actions">' + action + share + own + '<span class="tap-hint">Tap card for details</span></div></article>';
         }
 
         document.addEventListener("click", function(ev){ var card = ev.target.closest ? ev.target.closest(".donor-card") : null; if(!card) return; if(ev.target.closest("a,button")) return; card.classList.toggle("open"); });
@@ -1026,6 +1123,7 @@
           grid.innerHTML = list.map(donorCard).join("");
           $("donor-empty").hidden = list.length > 0;
           $("results-count").textContent = list.length === 1 ? "1 donor found" : list.length + " donors found";
+          updateLiveStats();
           attachTilt(grid);
         }
 
@@ -1038,6 +1136,7 @@
             ? '<a class="btn-call" href="tel:' + esc(r.tel) + '">Call attendant</a>'
             : '<span class="phone-mask">' + esc(r.phone) + "</span>";
           var waText = encodeURIComponent("Assalam-o-Alaikum, I saw your blood request on LifeDrop Pakistan. Patient needs " + r.group + " blood (" + r.units + " units) at " + r.hospital + ", " + r.city + ". I am a matching donor and can help.");
+          var shareReq = '<a class="btn-wa-share" target="_blank" rel="noopener" href="' + waShareLink("URGENT BLOOD REQUEST — LifeDrop Pakistan\nBlood group: " + r.group + " (" + r.units + " units)\nHospital: " + r.hospital + ", " + r.city + "\nNeeded: " + r.when + "\nPlease share and help: " + SITE_URL) + '">Share request</a>';
           return '<article class="req-card">' +
             '<div class="req-top"><div class="group-badge">' + esc(r.group) + "</div>" +
             '<div><h3>' + esc(r.units) + (r.units === 1 ? " unit" : " units") + " needed</h3>" +
@@ -1045,36 +1144,38 @@
             '<span class="urgency ' + urgencyClass(r.when) + '">' + urgencyLabel(r.when) + "</span></div>" +
             '<div class="req-meta"><span>Patient: <b>' + esc(r.patient) + "</b></span><span>Reason: <b>" + esc(r.reason) + "</b></span><span>Needed: <b>" + esc(r.when) + "</b></span>" + badge + "</div>" +
             '<div class="req-actions">' + call +
-            '<a class="btn-wa" target="_blank" rel="noopener" href="https://wa.me/?text=' + waText + '"><svg width="17" height="17" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5-.3.6-.6.8-.4 1.1.7 1.2 1.6 2 2.8 2.6.3.2.5.1.7-.1l.9-1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>Offer help</a>' + own + '</div></article>';
+            '<a class="btn-wa" target="_blank" rel="noopener" href="https://wa.me/?text=' + waText + '"><svg width="17" height="17" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5-.3.6-.6.8-.4 1.1.7 1.2 1.6 2 2.8 2.6.3.2.5.1.7-.1l.9-1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>Offer help</a>' + shareReq + own + '</div></article>';
         }
 
         function renderRequests() {
           var open = requests.filter(function (r) { return !r.fulfilled; });
           $("req-grid").innerHTML = open.length ? open.map(requestCard).join("")
             : '<div class="empty-state"><p>No blood requests right now. When a family posts a request, it appears here for everyone.</p></div>';
+          updateLiveStats();
           startTicker();
         }
 
-        var tickerTimer = null, tickerIdx = 0;
         function startTicker() {
           var el = $("ticker-text");
           if (!el) return;
           var openReq = requests.filter(function (r) { return !r.fulfilled; });
-          if (openReq.length === 0) { el.textContent = "No urgent requests right now."; if (tickerTimer) clearInterval(tickerTimer); return; }
-          function show() {
-            var r = openReq[tickerIdx % openReq.length];
-            el.style.opacity = "0";
-            setTimeout(function () {
-              el.innerHTML = "<b>" + esc(r.group) + "</b> blood needed — " + esc(r.units) + (r.units === 1 ? " unit" : " units") +
-                " at " + esc(r.hospital) + ", " + esc(r.city) + " (" + esc(r.when.toLowerCase()) + '). &nbsp;<a href="#requests">View requests</a>';
-              el.style.opacity = "1";
-            }, reducedMotion ? 0 : 460);
-            tickerIdx++;
+          if (openReq.length === 0) {
+            el.className = "no-scroll";
+            el.innerHTML = 'No urgent requests right now — <a href="#donate">register as donor</a>';
+            return;
           }
-          show();
-          if (tickerTimer) clearInterval(tickerTimer);
-          if (!reducedMotion) tickerTimer = setInterval(show, 5000);
+          el.className = "";
+          var items = openReq.map(function (r) {
+            return "<b>" + esc(r.group) + "</b> blood needed — " + esc(r.units) + (r.units === 1 ? " unit" : " units") +
+              " at " + esc(r.hospital) + ", " + esc(r.city) + " (" + esc(String(r.when || "").toLowerCase()) + ")";
+          }).join(" &nbsp;•&nbsp; ");
+          el.innerHTML = items + ' &nbsp;•&nbsp; <a href="#requests">View requests</a> &nbsp;•&nbsp; ' + items + ' &nbsp;•&nbsp; <a href="#requests">View requests</a>';
+          el.style.animationDuration = Math.max(18, openReq.length * 14) + "s";
         }
+        (function () {
+          var tick = document.querySelector(".ticker");
+          if (tick) tick.addEventListener("click", function (ev) { if (!ev.target.closest("a")) tick.classList.toggle("paused"); });
+        })();
 
         /* ================= Compatibility ================= */
         var compatPills = $("compat-pills");
@@ -1137,7 +1238,8 @@
             area: $("d-area").value.trim(),
             phone: phone, tel: phone.replace(/[\s-]/g, ""),
             last: monthsAgoText($("d-last").value),
-            available: $("d-avail").value === "yes",
+            lastDate: $("d-last").value || "",
+            available: $("d-avail").value === "yes" && donorEligible({ lastDate: $("d-last").value || "", last: monthsAgoText($("d-last").value) }),
             owner: currentUser.uid,
             createdAt: firebase.firestore.FieldValue.serverTimestamp()
           };
@@ -1148,7 +1250,9 @@
           ok.innerHTML = "Thank you, " + esc(name.split(" ")[0]) + " — you are now listed in the directory as a " + esc(group) +
             " donor in " + esc(city) + '. Saved in the shared registry — everyone can find you now. <div class="ok-actions">' +
             '<button type="button" class="btn btn-red btn-small" id="dl-card">Download my donor card</button>' +
-            '<a class="btn btn-ghost btn-small" href="#find">See my listing</a></div>';
+            '<a class="btn btn-wa-share btn-small" target="_blank" rel="noopener" href="' + waShareLink("I just registered as a " + group + " blood donor in " + city + " on LifeDrop Pakistan. Join me and help save lives: " + SITE_URL) + '">Share on WhatsApp</a>' +
+            '<a class="btn btn-ghost btn-small" href="#find">See my listing</a></div>' +
+            (donor.available ? "" : '<p class="form-note">You are listed as resting for now — you will show as available again once 3 months have passed since your last donation, or tap Mark available on your card.</p>');
           ok.style.display = "block";
           $("dl-card").addEventListener("click", downloadDonorCard);
           form.reset();
@@ -1156,8 +1260,10 @@
           }).catch(function (e) { showErr("donor-err", friendlyError(e)); });
         });
 
-        function downloadDonorCard() {
-          if (!lastDonor) return;
+        function downloadDonorCard(donorArg) {
+          var cardDonor = (donorArg && donorArg.name) ? donorArg : lastDonor;
+          if (!cardDonor) return;
+          var savedLast = lastDonor; lastDonor = cardDonor;
           var c = document.createElement("canvas");
           c.width = 1080; c.height = 680;
           var x = c.getContext("2d");
@@ -1194,7 +1300,7 @@
           x.fillText(lastDonor.city + (lastDonor.area ? " · " + lastDonor.area : ""), 64, 552);
           x.fillText(lastDonor.phone, 64, 600);
           x.font = "600 24px Manrope, sans-serif"; x.fillStyle = "rgba(255,255,255,.6)";
-          x.fillText("Every drop, a life.", 64, 648);
+          x.fillText("Every drop, a life.  " + SITE_URL, 64, 648);
           c.toBlob(function (blob) {
             if (!blob) return;
             var a = document.createElement("a");
@@ -1202,6 +1308,7 @@
             a.download = "lifedrop-donor-card.png";
             document.body.appendChild(a); a.click(); a.remove();
             setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+            lastDonor = savedLast;
           }, "image/png");
         }
 
@@ -1242,7 +1349,7 @@
             "Hospital: " + req.hospital + ", " + req.city + "\n" +
             "Reason: " + req.reason + " · Needed: " + req.when + "\n" +
             "Contact: " + req.contact + " — " + req.phone + "\n" +
-            "Please share — one donor can save a life.";
+            "Please share — one donor can save a life: " + SITE_URL;
           var ok = $("request-ok");
           ok.innerHTML = "Your request is live on the board above. Share it now so it reaches donors fast:" +
             '<div class="ok-actions">' +
@@ -1404,6 +1511,8 @@
           var dr = t.closest ? t.closest("[data-delete-request]") : null;
           var td = t.closest ? t.closest("[data-toggle-donor]") : null;
           var fr = t.closest ? t.closest("[data-fulfill-request]") : null;
+          var dlc = t.closest ? t.closest("[data-dl-card]") : null;
+          if (dlc) { var md = donors.filter(function (x) { return x.id === dlc.getAttribute("data-dl-card"); })[0]; if (md) downloadDonorCard(md); }
           if (dd && db) armed(dd, "Tap again — delete my data", function () { db.collection("donors").doc(dd.getAttribute("data-delete-donor")).delete(); });
           if (dr && db) armed(dr, "Tap again — delete my request", function () { db.collection("requests").doc(dr.getAttribute("data-delete-request")).delete(); });
           if (td && db) { var d = donors.filter(function (x) { return x.id === td.getAttribute("data-toggle-donor"); })[0];
