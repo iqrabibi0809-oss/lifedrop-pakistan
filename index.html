@@ -140,7 +140,8 @@
       .btn-ghost { background: var(--surface); color: var(--ink); border: 1.5px solid var(--line); box-shadow: var(--shadow-sm); }
       .btn-ghost:hover { transform: translateY(-2px); border-color: var(--red); color: var(--red-ink); }
       .btn-nav { padding: .6rem 1.2rem; min-height: 2.75rem; margin-left: .5rem; }
-      @media (max-width: 860px) { .nav-links a:not(.keep) { display: none; } }
+      @media (max-width: 860px) { .nav-links a:not(.keep) { display: none; } .btn-nav{display:none} }
+      .nav-account-btn{font-weight:800;color:var(--red-ink)!important;border:1.5px solid var(--red);border-radius:999px;padding:.45rem .9rem!important;white-space:nowrap;max-width:46vw;overflow:hidden;text-overflow:ellipsis}
 
       /* ---------- Hero ---------- */
       .hero {
@@ -421,7 +422,7 @@
           <a href="#requests">Urgent Requests</a>
           <a href="#compatibility" class="keep">Compatibility</a>
           <a href="#faq">FAQ</a>
-          <a href="#account" id="nav-account">Sign In</a>
+          <a href="#account" id="nav-account" class="keep nav-account-btn">👤 Sign In / Sign Up</a>
           <a href="#donate" class="btn btn-red btn-nav">Become a Donor</a>
         </div>
       </div>
@@ -480,7 +481,7 @@
           </div>
           <div class="hero-stats">
             <div class="hero-stat"><b data-count="8">8</b><span>Blood groups covered</span></div>
-            <div class="hero-stat"><b data-count="88">88</b><span>Cities across Pakistan</span></div>
+            <div class="hero-stat"><b data-count="390">390</b><span>Cities & towns across Pakistan</span></div>
             <div class="hero-stat"><b data-count="3">3</b><span>Lives helped per donation</span></div>
           </div>
         </div>
@@ -1369,7 +1370,7 @@
           $("auth-fields").hidden = signed;
           $("auth-signedin").hidden = !signed;
           if (signed) $("auth-who").textContent = currentUser.email || "";
-          $("nav-account").textContent = signed ? "My Account" : "Sign In";
+          $("nav-account").textContent = signed ? ("👤 " + (currentUser.email || "My Account")) : "👤 Sign In / Sign Up"; $("nav-account").title = signed ? currentUser.email : "Sign in or create account";
           renderDonors(); renderRequests();
         }
 
