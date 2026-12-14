@@ -244,7 +244,7 @@
         content: ""; position: absolute; inset: 0 0 auto 0; height: 5px;
         background: linear-gradient(90deg, var(--red-bright), var(--red-deep));
       }
-      .donor-top { display: flex; align-items: center; gap: .9rem; margin-bottom: .8rem; padding-right: 4.6rem; } .donor-name{overflow-wrap:anywhere}
+      .donor-top { display: flex; align-items: center; gap: .9rem; margin-bottom: .8rem; padding-right: 3.9rem; } .donor-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:1rem} .donor-card{cursor:pointer} .donor-details{display:none;margin-top:.8rem;padding-top:.8rem;border-top:1px dashed var(--line);font-size:.92rem;color:var(--muted);gap:.35rem} .donor-card.open .donor-details{display:grid} .donor-details b{color:var(--ink)} .tap-hint{font-size:.75rem;color:var(--muted);font-weight:700}
       .group-badge {
         flex: none; width: 62px; height: 62px; border-radius: 50%;
         display: grid; place-items: center; color: #fff;
@@ -1006,9 +1006,10 @@
             esc(d.city) + (d.area ? " · " + esc(d.area) : "") + "</span></div></div>" +
             '<div class="donor-meta"><span>Last donated: <b>' + esc(d.last || "First-time donor") + "</b></span>" +
             '<span class="avail ' + (d.available ? "avail-yes" : "avail-no") + '"><i></i>' + (d.available ? "Available now" : "Resting") + "</span></div>" +
-            '<div class="donor-actions">' + action + own + "</div></article>";
+            '<div class="donor-details"><span>Name: <b>' + esc(d.name) + '</b></span><span>Blood group: <b>' + esc(d.group) + '</b></span><span>City: <b>' + esc(d.city) + (d.area ? ' · ' + esc(d.area) : '') + '</b></span><span>Phone: <b>' + esc(d.phone || '') + '</b></span><span>Last donated: <b>' + esc(d.last || 'First-time donor') + '</b></span><span>Status: <b>' + (d.available ? 'Available now' : 'Resting') + '</b></span></div>' + '<div class="donor-actions">' + action + own + '<span class="tap-hint">Tap card for details</span></div></article>";
         }
 
+        document.addEventListener("click", function(ev){ var card = ev.target.closest ? ev.target.closest(".donor-card") : null; if(!card) return; if(ev.target.closest("a,button")) return; card.classList.toggle("open"); });
         function renderDonors() {
           var list = donors.filter(function (d) {
             if (filter.group && d.group !== filter.group) return false;
