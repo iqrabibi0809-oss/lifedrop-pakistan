@@ -1357,8 +1357,10 @@
           var btn = $("auth-submit"); btn.disabled = true;
           var job = authMode === "signup" ? auth.createUserWithEmailAndPassword(email, pw)
                                           : auth.signInWithEmailAndPassword(email, pw);
-          job.then(function () {
+          job.then(function (cred) {
             btn.disabled = false;
+            if (cred && cred.user) { currentUser = cred.user; reflectAuth(); }
+            var acct2=document.getElementById("account"); if(acct2) acct2.style.display="none";
             var ok = $("auth-ok");
             ok.textContent = authMode === "signup" ? "Account created — welcome to LifeDrop! Now register as a donor below." : "Signed in — welcome back!";
             ok.style.display = "block";
