@@ -1082,9 +1082,9 @@
           return true;
         }
         function donorStatus(d) {
+          if (!donorEligible(d)) return { text: "Resting — eligible 3 months after last donation", cls: "avail-no" };
           if (d.available) return { text: "Available now", cls: "avail-yes" };
-          if (donorEligible(d)) return { text: "Available again — eligible to donate", cls: "avail-again" };
-          return { text: "Resting", cls: "avail-no" };
+          return { text: "Available again — eligible to donate", cls: "avail-again" };
         }
         function updateLiveStats() {
           var de = document.getElementById("live-donors"), re = document.getElementById("live-requests");
@@ -1230,7 +1230,7 @@
           var list = donors.filter(function (d) {
             if (filter.group && d.group !== filter.group) return false;
             if (filter.city && d.city !== filter.city) return false;
-            if (filter.availOnly && !d.available) return false;
+            if (filter.availOnly && !(d.available && donorEligible(d))) return false;
             if (filter.text) {
               var hay = (d.name + " " + d.city + " " + (d.area || "")).toLowerCase();
               if (hay.indexOf(filter.text) === -1) return false;
