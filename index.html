@@ -1231,7 +1231,7 @@
         $("name-filter").addEventListener("input", function () { filter.text = this.value.trim().toLowerCase(); renderDonors(); });
         $("avail-toggle").addEventListener("click", function () {
           filter.availOnly = !filter.availOnly;
-          this.setAttribute("aria-pressed", filter.availOnly ? "true" : "false"); document.body.classList.toggle("avail-filter-on", filter.availOnly);
+          this.setAttribute("aria-pressed", filter.availOnly ? "true" : "false"); if(filter.availOnly){document.body.classList.add("avail-filter-on");}else{document.body.classList.remove("avail-filter-on");}
           renderDonors();
         });
 
