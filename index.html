@@ -272,7 +272,9 @@
       }
       select:focus, input:focus { outline: 2px solid var(--red); outline-offset: 1px; border-color: var(--red); }
       .toggle-btn .green-dot{width:.7rem;height:.7rem;border-radius:50%;background:#16a34a;box-shadow:0 0 0 3px #dcfce7;flex:none}
-      .toggle-btn[aria-pressed="true"] { background: #dcfce7; border-color: #16a34a; color: #15803d; }
+      .toggle-btn[aria-pressed="true"] { background: #16a34a; border-color: #16a34a; color: #fff; }
+      .toggle-btn[aria-pressed="true"] .green-dot{background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.35)}
+      body.avail-filter-on .donor-card{border:2px solid #16a34a;box-shadow:0 0 0 3px #dcfce7}
       .dir-note { color: var(--muted); font-size: .92rem; margin: 0 0 1.4rem; }
       .dir-note b { color: var(--ink); }
       .results-count { font-weight: 700; color: var(--muted); margin: 0 0 1rem; font-size: .95rem; }
@@ -1229,7 +1231,7 @@
         $("name-filter").addEventListener("input", function () { filter.text = this.value.trim().toLowerCase(); renderDonors(); });
         $("avail-toggle").addEventListener("click", function () {
           filter.availOnly = !filter.availOnly;
-          this.setAttribute("aria-pressed", filter.availOnly ? "true" : "false");
+          this.setAttribute("aria-pressed", filter.availOnly ? "true" : "false"); document.body.classList.toggle("avail-filter-on", filter.availOnly);
           renderDonors();
         });
 
