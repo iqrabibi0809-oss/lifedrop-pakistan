@@ -271,7 +271,8 @@
         padding: .65rem .9rem; min-height: 3rem;
       }
       select:focus, input:focus { outline: 2px solid var(--red); outline-offset: 1px; border-color: var(--red); }
-      .toggle-btn[aria-pressed="true"] { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+      .toggle-btn .green-dot{width:.7rem;height:.7rem;border-radius:50%;background:#16a34a;box-shadow:0 0 0 3px #dcfce7;flex:none}
+      .toggle-btn[aria-pressed="true"] { background: #dcfce7; border-color: #16a34a; color: #15803d; }
       .dir-note { color: var(--muted); font-size: .92rem; margin: 0 0 1.4rem; }
       .dir-note b { color: var(--ink); }
       .results-count { font-weight: 700; color: var(--muted); margin: 0 0 1rem; font-size: .95rem; }
@@ -647,7 +648,7 @@
               </div>
               <div>
                 <span class="f-label" aria-hidden="true">&nbsp;</span>
-                <button type="button" class="btn btn-ghost toggle-btn" id="avail-toggle" aria-pressed="false">Available now only</button>
+                <button type="button" class="btn btn-ghost toggle-btn" id="avail-toggle" aria-pressed="false"><span class="green-dot" aria-hidden="true"></span>Available now only</button>
               </div>
             </div>
           </div>
@@ -1256,7 +1257,7 @@
           var list = donors.filter(function (d) {
             if (filter.group && d.group !== filter.group) return false;
             if (filter.city && d.city !== filter.city) return false;
-            if (filter.availOnly && !(d.available && donorEligible(d))) return false;
+            if (filter.availOnly && !donorEligible(d)) return false;
             if (filter.text) {
               var hay = (d.name + " " + d.city + " " + (d.area || "")).toLowerCase();
               if (hay.indexOf(filter.text) === -1) return false;
