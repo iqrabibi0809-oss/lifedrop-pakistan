@@ -53,16 +53,27 @@
       if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ msg(false,'Please enter a valid email address.'); if(emailEl) emailEl.focus(); return; }
       if(!window.firebase||!firebase.auth){ msg(false,'Sign-in service is loading. Please try again in a few seconds.'); return; }
       var btn=this; btn.disabled=true; btn.textContent='Sending reset link…';
-      firebase.auth().sendPasswordResetEmail(email).then(function(){
+      var actionCodeSettings={
+        url:'https://iqrabibi0809-oss.github.io/lifedrop-pakistan/#account',
+        handleCodeInApp:false
+      };
+      function sent(){
         btn.disabled=false; btn.textContent='Forgot password?';
-        msg(true,'✅ Password reset link sent to '+email+'. Please check your inbox (and spam folder), open the link, and set a new password.');
-      }).catch(function(err){
+        msg(true,'✅ Password reset link sent to '+email+' from noreply@lifedrop-pakistan.firebaseapp.com. Check Inbox and Spam — if it is in Spam, tap “Not spam” once. Open the link, set a new password, then tap Continue to return to Life Drop and sign in.');
+      }
+      function failed(err){
         btn.disabled=false; btn.textContent='Forgot password?';
         var c=(err&&err.code)||'';
         if(c.indexOf('user-not-found')!==-1) msg(false,'No account found with this email. Please check the email, or create a free account.');
         else if(c.indexOf('invalid-email')!==-1) msg(false,'Please enter a valid email address.');
         else if(c.indexOf('too-many-requests')!==-1) msg(false,'Too many attempts. Please wait a few minutes and try again.');
         else msg(false,'Could not send reset link. Please check your internet and try again.');
+      }
+      firebase.auth().sendPasswordResetEmail(email,actionCodeSettings).then(sent).catch(function(err){
+        var c=(err&&err.code)||'';
+        if(c.indexOf('unauthorized-continue-uri')!==-1||c.indexOf('invalid-continue-uri')!==-1){
+          firebase.auth().sendPasswordResetEmail(email).then(sent).catch(failed);
+        }else failed(err);
       });
     });
   });
