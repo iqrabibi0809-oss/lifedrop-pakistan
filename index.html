@@ -61,7 +61,7 @@
       .btn-wa-share{display:inline-flex;align-items:center;gap:.45rem;background:#25d366;color:#fff!important;font-weight:800;border-radius:999px;padding:.55rem 1rem;text-decoration:none;font-size:.9rem}
       .btn-wa-share:hover{background:#1eb856}
       .donor-actions,.req-actions{flex-wrap:wrap}
-      .ticker-scroll{overflow:hidden;flex:1;min-width:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+      .ticker-scroll{overflow:hidden;flex:1;min-width:0}
       #ticker-text{display:inline-block;white-space:nowrap;padding-left:100%;animation:tickerScroll 28s linear infinite;will-change:transform}
       #ticker-text.no-scroll{padding-left:0;animation:none;white-space:normal}
       .ticker:hover #ticker-text,.ticker.paused #ticker-text{animation-play-state:paused}
@@ -563,7 +563,7 @@
     <div class="ticker" aria-label="Latest urgent blood requests">
       <div class="wrap ticker-in">
         <span class="ticker-label">URGENT</span>
-        <div class="ticker-scroll"><span id="ticker-text">No urgent requests right now — register as donor</span></div>
+        <div class="ticker-scroll"><span id="ticker-text" class="no-scroll">No urgent requests right now — register as donor</span></div>
       </div>
     </div>
 
