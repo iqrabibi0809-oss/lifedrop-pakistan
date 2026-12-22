@@ -67,3 +67,52 @@
     });
   });
 })();
+
+/* Reset link landing: show New Password card on Life Drop */
+(function(){
+  var q=new URLSearchParams(location.search);
+  var mode=q.get('mode'), code=q.get('oobCode');
+  if(mode!=='resetPassword'||!code) return;
+  function show(){
+    var wrap=document.createElement('div');
+    wrap.id='reset-card-wrap';
+    wrap.style.cssText='position:fixed;inset:0;background:rgba(40,0,10,.55);z-index:99999;display:flex;align-items:center;justify-content:center;padding:1rem';
+    wrap.innerHTML='<div style="background:#fff;max-width:440px;width:100%;border-radius:22px;padding:1.7rem;box-shadow:0 25px 60px rgba(0,0,0,.35);font-family:inherit">'+
+      '<div style="text-align:center;font-size:2rem">🩸</div>'+
+      '<h2 style="text-align:center;margin:.3rem 0;color:#3a0a12">Set New Password</h2>'+
+      '<p style="text-align:center;color:#6b4a50;margin:.2rem 0 1.2rem" id="reset-email-note">Enter your new password below.</p>'+
+      '<label style="font-weight:800;color:#3a0a12">New Password *</label>'+
+      '<input type="password" id="reset-new" placeholder="At least 6 characters" autocomplete="new-password" style="width:100%;padding:.9rem 1rem;border:2px solid #ead9dc;border-radius:14px;font-size:1rem;margin:.35rem 0 1rem;box-sizing:border-box">'+
+      '<label style="font-weight:800;color:#3a0a12">Repeat New Password *</label>'+
+      '<input type="password" id="reset-repeat" placeholder="Enter same password again" autocomplete="new-password" style="width:100%;padding:.9rem 1rem;border:2px solid #ead9dc;border-radius:14px;font-size:1rem;margin:.35rem 0 1rem;box-sizing:border-box">'+
+      '<div id="reset-msg" role="alert" style="display:none;margin-bottom:1rem;font-weight:700"></div>'+
+      '<button id="reset-save" style="width:100%;padding:1rem;border:0;border-radius:14px;background:#c8102e;color:#fff;font-size:1.05rem;font-weight:800;cursor:pointer">Save New Password</button>'+
+      '<button id="reset-close" style="width:100%;padding:.8rem;border:0;background:none;color:#6b4a50;font-weight:700;cursor:pointer;margin-top:.4rem">Cancel</button></div>';
+    document.body.appendChild(wrap);
+    function msg(ok,t){var m=document.getElementById('reset-msg');m.style.display='block';m.style.color=ok?'#087f3f':'#c8102e';m.textContent=t;}
+    document.getElementById('reset-close').onclick=function(){wrap.remove();history.replaceState({},'',location.pathname);};
+    if(window.firebase&&firebase.auth){
+      firebase.auth().verifyPasswordResetCode(code).then(function(email){
+        document.getElementById('reset-email-note').textContent='For account: '+email;
+      }).catch(function(){msg(false,'This reset link is expired or already used. Please tap Forgot password again to get a new link.');});
+    }
+    document.getElementById('reset-save').onclick=function(){
+      var a=document.getElementById('reset-new').value,b=document.getElementById('reset-repeat').value,btn=this;
+      if(a.length<6){msg(false,'Password is too short — use at least 6 characters.');return;}
+      if(a!==b){msg(false,'Passwords do not match. Please enter same password in both boxes.');return;}
+      btn.disabled=true;btn.textContent='Saving…';
+      firebase.auth().confirmPasswordReset(code,a).then(function(){
+        msg(true,'✅ Password saved successfully! Now sign in with your new password.');
+        btn.textContent='Saved ✓';
+        setTimeout(function(){wrap.remove();history.replaceState({},'',location.pathname+'#account');var s=document.getElementById('account');if(s)s.scrollIntoView({behavior:'smooth'});},1800);
+      }).catch(function(e){
+        btn.disabled=false;btn.textContent='Save New Password';
+        var c=(e&&e.code)||'';
+        if(c.indexOf('expired')!==-1||c.indexOf('invalid-action')!==-1)msg(false,'This reset link is expired or already used. Please tap Forgot password again.');
+        else if(c.indexOf('weak')!==-1)msg(false,'Password is too short — use at least 6 characters.');
+        else msg(false,'Could not save password. Please try again.');
+      });
+    };
+  }
+  if(document.readyState!=='loading')show();else document.addEventListener('DOMContentLoaded',show);
+})();
